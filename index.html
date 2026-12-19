@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PrivPath: 3D AWS IAM privilege escalation analyzer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <header>
+        <h1>PrivPath <span>3D v3.3</span></h1>
+        <p class="sub">Client-side AWS privilege escalation graph. Nothing leaves your browser.</p>
+      </header>
+      <div class="stats">
+        <div class="stat"><b id="st-nodes">0</b><small>Nodes</small></div>
+        <div class="stat"><b id="st-edges">0</b><small>Edges</small></div>
+        <div class="stat crit"><b id="st-crit">0</b><small>Critical</small></div>
+        <div class="stat high"><b id="st-high">0</b><small>High</small></div>
+      </div>
+      <div class="bar">
+        <button id="sample" class="primary">Sample</button>
+        <button id="aws-sample">AWS Sample</button>
+        <button id="toggle-json">Edit JSON</button>
+        <label class="btn">Upload<input id="file" type="file" accept=".json" hidden></label>
+        <button id="export">JSON</button>
+        <button id="export-md">Report</button>
+      </div>
+      <div id="json-wrap">
+        <textarea id="input" aria-label="IAM JSON" placeholder='{"users":[...],"roles":[...]}'></textarea>
+        <button id="analyze" class="primary">Run Analysis</button>
+      </div>
+      <input id="search" type="search" aria-label="Filter identities or findings" placeholder="Filter identities or rules...">
+      <p id="msg" role="alert"></p>
+      <div class="filter-row">
+        <h2 id="count">0 Findings</h2>
+        <div class="pills">
+          <button class="pill active" data-sev="All">All</button>
+          <button class="pill" data-sev="Critical">Critical</button>
+          <button class="pill" data-sev="High">High</button>
+        </div>
+      </div>
+      <div id="findings"></div>
+    </aside>
+    <main class="stage">
+      <div id="viewport" aria-label="3D IAM Identity Graph"></div>
+      <div id="labels"></div>
+      <div class="hud-top">
+        <button id="btn-risky">Risky Only</button>
+        <button id="btn-reset">Reset View</button>
+        <button id="btn-top">Top View</button>
+        <button id="btn-spin" class="active">Auto-Spin</button>
+        <button id="btn-labels" class="active">Labels</button>
+      </div>
+      <div class="hud-bot">
+        <div class="inspector" id="inspector">Click any 3D node to inspect its policies and trust.</div>
+        <div class="legend">
+          <span><i class="dot u"></i>User</span>
+          <span><i class="dot r"></i>Role</span>
+          <span><i class="dot a"></i>Admin</span>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="engine/parser.js"></script>
+  <script src="engine/rules.js"></script>
+  <script src="ui/scene3d.js"></script>
+  <script src="ui/app.js"></script>
+</body>
+</html>

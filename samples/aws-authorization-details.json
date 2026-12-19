@@ -1,0 +1,20 @@
+{
+  "UserDetailList": [
+    {"UserName": "dev-priya", "Arn": "arn:aws:iam::123456789012:user/dev-priya", "GroupList": [], "UserPolicyList": [],
+     "AttachedManagedPolicies": [{"PolicyName": "DevTools", "PolicyArn": "arn:aws:iam::123456789012:policy/DevTools"}]},
+    {"UserName": "ops-ravi", "Arn": "arn:aws:iam::123456789012:user/ops-ravi", "GroupList": ["Ops"], "UserPolicyList": [], "AttachedManagedPolicies": []}
+  ],
+  "GroupDetailList": [
+    {"GroupName": "Ops", "AttachedManagedPolicies": [], "GroupPolicyList": [{"PolicyName": "assume-admin", "PolicyDocument": {"Version": "2012-10-17",
+      "Statement": [{"Effect": "Allow", "Action": "sts:AssumeRole", "Resource": "arn:aws:iam::123456789012:role/AdminOps"}]}}]}
+  ],
+  "RoleDetailList": [
+    {"RoleName": "AdminOps", "Arn": "arn:aws:iam::123456789012:role/AdminOps", "RolePolicyList": [],
+     "AssumeRolePolicyDocument": {"Statement": [{"Effect": "Allow", "Principal": {"AWS": "arn:aws:iam::123456789012:user/ops-ravi"}, "Action": "sts:AssumeRole"}]},
+     "AttachedManagedPolicies": [{"PolicyName": "AdministratorAccess", "PolicyArn": "arn:aws:iam::aws:policy/AdministratorAccess"}]}
+  ],
+  "Policies": [
+    {"PolicyName": "DevTools", "Arn": "arn:aws:iam::123456789012:policy/DevTools",
+     "PolicyVersionList": [{"IsDefaultVersion": true, "Document": {"Statement": [{"Effect": "Allow", "Action": ["s3:GetObject", "iam:CreatePolicyVersion"], "Resource": "*"}]}}]}
+  ]
+}

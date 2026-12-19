@@ -1,0 +1,54 @@
+{
+  "users": [
+    {
+      "name": "bob-ops",
+      "policies": [{"effect": "Allow", "actions": ["sts:AssumeRole", "s3:ListBucket"], "resources": ["*"]}]
+    },
+    {
+      "name": "alice-dev",
+      "policies": [{"effect": "Allow", "actions": ["iam:PassRole", "ec2:RunInstances", "lambda:CreateFunction", "lambda:InvokeFunction"], "resources": ["*"]}]
+    },
+    {
+      "name": "intern-sam",
+      "policies": [{"effect": "Allow", "actions": ["iam:CreatePolicyVersion", "s3:GetObject"], "resources": ["*"]}]
+    },
+    {
+      "name": "dave-ci",
+      "policies": [{"effect": "Allow", "actions": ["sts:AssumeRole"], "resources": ["arn:aws:iam::*:role/build-role"]}]
+    },
+    {
+      "name": "carol-audit",
+      "policies": [
+        {"effect": "Allow", "actions": ["s3:GetObject", "iam:PassRole", "ec2:RunInstances"], "resources": ["*"]},
+        {"effect": "Deny", "actions": ["iam:PassRole"], "resources": ["*"]}
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "name": "deploy-role",
+      "trust": ["bob-ops"],
+      "policies": [{"effect": "Allow", "actions": ["sts:AssumeRole"], "resources": ["*"]}]
+    },
+    {
+      "name": "build-role",
+      "trust": ["dave-ci"],
+      "policies": [{"effect": "Allow", "actions": ["iam:AttachRolePolicy"], "resources": ["*"]}]
+    },
+    {
+      "name": "admin-role",
+      "trust": ["deploy-role"],
+      "policies": [{"effect": "Allow", "actions": ["*"], "resources": ["*"]}]
+    },
+    {
+      "name": "ec2-admin-role",
+      "trust": ["ec2.amazonaws.com"],
+      "policies": [{"effect": "Allow", "actions": ["*"], "resources": ["*"]}]
+    },
+    {
+      "name": "lambda-admin-role",
+      "trust": ["lambda.amazonaws.com"],
+      "policies": [{"effect": "Allow", "actions": ["iam:*"], "resources": ["*"]}]
+    }
+  ]
+}
